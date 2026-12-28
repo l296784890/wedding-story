@@ -164,7 +164,28 @@ body:not(.cover){display:flex;flex-direction:column;justify-content:center;min-h
 body:not(.cover)>header,body:not(.cover)>footer{height:clamp(60px,7svh,78px);margin-block:0;flex:none}
 body:not(.cover)>main{margin-block:0;flex:none}
 }
-</style><style>body.identity #card h2{text-align:left}</style><header><b>LIJI</b>•<span>关于你们的故事</span>•<div>STUDIO</div></header><main><aside id="hero"></aside><article id="card"></article></main><footer><span id="status">仅保存在本机</span><button onclick="if(confirm('清除本机两份草稿？')){localStorage.removeItem(key);location.reload()}">清除草稿</button></footer>
+</style><style>body.identity #card h2{text-align:left}</style><style>
+html,body{width:100%;max-width:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none;touch-action:pan-y pinch-zoom}
+body :is(main,article,section,nav,header,footer,details,pre,input,textarea,button){min-width:0;max-width:100%;overflow-wrap:anywhere}
+body:not(.cover) #card{background:rgba(251,248,241,.66);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);color:#211913;text-shadow:0 0 5px #fffcf3}
+body:not(.cover) #card h2:before{position:relative;top:-12px}
+body:not(.cover) footer{background:#fbf8f1bc;gap:8px}
+footer button{white-space:nowrap}
+#card pre{white-space:pre-wrap;word-break:break-word}
+#card section{flex-wrap:wrap}
+#card section button{max-width:100%}
+#card textarea{resize:vertical}
+#card :is(input,textarea):focus{background:#fffaf064}
+@media(max-width:950px){
+body:not(.cover) :is(header,main,footer){width:92%;margin-inline:auto}
+body:not(.cover) header{margin-bottom:clamp(48px,10svh,100px)}
+body:not(.cover) #card{width:100%;margin-inline:0;padding-inline:clamp(16px,6vw,44px)}
+#scene{object-position:50% 10%}
+body:not(.cover) #card :is(input,textarea){font-size:16px}
+body:not(.cover) #card h2{max-width:100%}
+body:not(.cover) footer{font-size:12px}
+}
+</style><header><b>LIJI</b>•<span>关于你们的故事</span>•<div>STUDIO</div></header><main><aside id="hero"></aside><article id="card"></article></main><footer><span id="status">愿每一份爱，都有回响。</span><button onclick="if(confirm('清除本机两份草稿？')){localStorage.removeItem(key);location.reload()}">清除草稿</button></footer>
 <script>const makeDoc=(()=>{const exports={};(()=>{
 "use strict";
 var __defProp = Object.defineProperty;
@@ -22044,7 +22065,7 @@ const groups=[
 const choices={15:['有','慢慢认定的'],22:['有','暂时没有'],24:['有','没有'],25:['有','没有'],32:['有','暂时没有'],36:['有','暂时想不到'],'3-10':['有','没有']}
 let db={},role='',d={},n=-2
 try{db=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
-function save(){try{localStorage.setItem(key,JSON.stringify(db));document.querySelector('#status').textContent='草稿已存本机'}catch{document.querySelector('#status').textContent='仅当前页面有效，请勿刷新'}}
+function save(){try{localStorage.setItem(key,JSON.stringify(db))}catch{document.querySelector('#status').textContent='仅当前页面有效，请勿刷新'}}
 const esc=x=>String(x||'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 function selectRole(r){role=r;d=db[r]??={};go(-1)}
 function field(k,q){let a=choices[k],v=esc(d[k]),show=!a||d[k+'c']===a[0]||k==15&&d[k+'c'];return '<label for="f'+k+'">'+q+'</label>'+(a?'<section>'+a.map(x=>'<button class="'+(x===d[k+'c']?'active':'')+'" onclick="pick(this,\''+k+'\')">'+x+'</button>').join('')+'</section>':'')+'<div id="box'+k+'" '+(show?'':'hidden')+' style="margin-top:9px">'+(['00','01','03','04','05','06','10','12'].includes(k)?'<input placeholder=" " type="'+(k==='04'?'date':k==='05'?'time':'text')+'" value="'+v.replaceAll('"','&quot;')+'"':'<textarea placeholder=" "')+' id="f'+k+'" oninput="d[\''+k+'\']=this.value;save()">'+(['00','01','03','04','05','06','10','12'].includes(k)?'':v+'</textarea>')+'</div>'}
